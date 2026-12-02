@@ -2,8 +2,8 @@
   "dcurves": {
     "package": "dcurves",
     "label": "PyPI downloads",
-    "count": 80005,
-    "measured": "2026-11-01",
+    "count": 82750,
+    "measured": "2026-12-02",
     "source": "pepy.tech",
     "page": "https://pepy.tech/projects/dcurves",
     "badge": "https://static.pepy.tech/personalized-badge/dcurves?period=total&units=none&left_color=grey&right_color=blue&left_text=downloads",
