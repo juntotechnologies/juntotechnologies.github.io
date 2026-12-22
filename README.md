@@ -42,6 +42,8 @@ Run `npm run check` before each commit.
 
 Netlify serves the repo root at `juntotechnologies.com`. It builds a preview for each pull request. Check the preview before a merge. The live site changes after the merge.
 
+Use `[skip actions]` to skip GitHub Actions while keeping the Netlify deploy. Netlify also skips deploys when a commit says `[skip ci]`.
+
 ## License
 
-See [LICENSE](LICENSE).
+Project code: [MIT + NO CLAUDE (MITNC-1.0)](LICENSE).
