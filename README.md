@@ -2,7 +2,7 @@
 
 The public hub for Junto Technologies: `https://juntotechnologies.com/`.
 
-It shows the featured projects in one tabbed card. Each tab previews the project's own look. The hub itself is a calm, neutral frame. A section for open source code follows, with dcurves first.
+It shows the featured projects in one tabbed card. Each tab previews the project's own look. The hub itself is a calm, neutral frame. A section for public code follows, with dcurves first.
 
 ## Run it
 
