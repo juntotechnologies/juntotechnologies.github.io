@@ -949,6 +949,11 @@ a:hover {
   animation-delay: calc(var(--i, 0) * 1.2s);
 }
 
+.flow__label {
+  /* Keep the label's bounds separate from the connector between steps. */
+  display: block;
+}
+
 .flow__step::before {
   content: "";
   position: absolute;
