@@ -31,7 +31,7 @@ function tablist(section, featured) {
 }
 
 function flowStep(step, index) {
-  return `<li class="flow__step" style="--i:${index}">${escapeHtml(step)}</li>`
+  return `<li class="flow__step" style="--i:${index}"><span class="flow__label">${escapeHtml(step)}</span></li>`
 }
 
 function flowStrip(project) {

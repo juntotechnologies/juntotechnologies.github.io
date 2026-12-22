@@ -160,6 +160,14 @@ test("a project panel holds its picture, a one-line summary and the buttons, and
   assert.equal(section.match(/<video class="frame__image"/g).length, FEATURED.length)
 })
 
-test("the Bench Bridge panel keeps the steps strip", () => {
-  assert.match(cardOf("bench-bridge"), /<ol class="flow" aria-label="Steps of a run">/)
+function isBenchBridge(project) {
+  return project.id === "bench-bridge"
+}
+
+test("the Bench Bridge steps keep labels separate from their connectors", () => {
+  const panel = cardOf("bench-bridge")
+  assert.match(panel, /<ol class="flow" aria-label="Steps of a run">/)
+  const steps = FEATURED.find(isBenchBridge).flow.steps
+  const labels = [...panel.matchAll(/<li class="flow__step"[^>]*><span class="flow__label">([^<]+)<\/span><\/li>/g)]
+  assert.deepEqual(labels.map(fragmentOf), steps)
 })

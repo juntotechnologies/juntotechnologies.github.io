@@ -472,7 +472,7 @@
       "name": "bioeq",
       "tier": "more",
       "kind": "Python package",
-      "status": "MIT license",
+      "status": "MITNC-1.0 license",
       "summary": "A Python package for bioequivalence analysis. It handles 2x2 crossover, parallel and replicate designs.",
       "links": {
         "primary": {

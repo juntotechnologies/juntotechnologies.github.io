@@ -10,7 +10,7 @@
 | Flexscope | featured | Concept | Blueprint | https://flexscope.juntotechnologies.com/ | first-party |
 | OptoLab | featured | Concept | Prototype | https://optolab.juntotechnologies.com/ | first-party |
 | dcurves | more | Python package | Apache-2.0 license | https://github.com/MSKCC-Epi-Bio/dcurves | external |
-| bioeq | more | Python package | MIT license | https://github.com/juntotechnologies/bioeq | external |
+| bioeq | more | Python package | MITNC-1.0 license | https://github.com/juntotechnologies/bioeq | external |
 | hct-equity | more | Research code | Exploratory | https://github.com/juntotechnologies/hct-equity | external |
 <!-- /gen -->
 
@@ -19,8 +19,8 @@
 | Tier | Shown as | Fields it needs |
 | --- | --- | --- |
 | `featured` | A panel: the project's own picture first, then a one-line summary, the buttons and a note | `look`, `preview`, `clip`, `capture`, `backlink`, `note` |
-| `more` | A tile in "Open source" with its picture | `illustration` |
-| `more` with `lead` | The large entry at the top of "Open source" | `illustration`, `note` |
+| `more` | A tile in "Code on GitHub" with its picture | `illustration` |
+| `more` with `lead` | The large entry at the top of "Code on GitHub" | `illustration`, `note` |
 
 The `illustration` field has a `kind`: `decision-curve`, `equivalence` or `calibration`. `data/schema/projects.schema.json` holds the fields of each kind. `links.learn` is an optional text link that sits in the caption of the picture.
 
@@ -70,9 +70,9 @@ Each row names a claim in `data/projects.json` and the file that supports it. Ch
 | `dcurves` download count | `data/downloads.json`. The count is the total on the pepy.tech badge for the dcurves package on PyPI. The card shows it rounded down to the thousand, with the source and the date. The monthly workflow `.github/workflows/refresh-downloads.yml` refreshes it. `npm run downloads` still works by hand. |
 | `dcurves` note | Shaun is the top contributor of the repository, and his biography on the hub says he created it. The repository sits in the `MSKCC-Epi-Bio` organization. |
 | `dcurves` illustration | Sample curves from a calibrated model with normal scores (`prevalence` 0.2, `separation` 1.5). The maths is in `assets/js/decision-curve.js`. The values are not data. The page labels the picture "Illustration only. Not real data." |
-| `bioeq` | Repository `bioeq`. MIT license. Modules `crossover2x2`, `parallel` and `replicate_crossover`. |
+| `bioeq` | Repository `bioeq`. See its license file. Modules `crossover2x2`, `parallel` and `replicate_crossover`. |
 | `bioeq` illustration | `crossover2x2.py` and `parallel.py` compare the 90% confidence interval with the 80-125% limits. The drawing shows invented numbers. The page labels it "Illustration only. Not real data." |
-| `hct-equity` | Repository `hct-equity`. MIT license. Its README says the work is exploratory, not peer reviewed, and uses synthetic Kaggle data. |
+| `hct-equity` | Repository `hct-equity`. See its license file. Its README says the work is exploratory, not peer reviewed, and uses synthetic Kaggle data. |
 | `hct-equity` illustration | Its README and `figures/fairness_calibration_by_group.png` show calibration by group. The drawing shows invented curves and no race group name. The page labels it "Illustration only. Not real data." |
 
 ## Left out on purpose

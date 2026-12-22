@@ -65,8 +65,8 @@
     }
   },
   "more": {
-    "heading": "Open source",
-    "body": "Public code under open licenses. Each link opens in a new tab."
+    "heading": "Code on GitHub",
+    "body": "See each repository for its license. Each link opens in a new tab."
   },
   "team": {
     "heading": "Work directly with the builder",
