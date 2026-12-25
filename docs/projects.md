@@ -10,7 +10,7 @@
 | Flexscope | featured | Concept | Blueprint | https://flexscope.juntotechnologies.com/ | first-party |
 | OptoLab | featured | Concept | Prototype | https://optolab.juntotechnologies.com/ | first-party |
 | dcurves | more | Python package | Apache-2.0 license | https://github.com/MSKCC-Epi-Bio/dcurves | external |
-| bioeq | more | Python package | MITNC-1.0 license | https://github.com/juntotechnologies/bioeq | external |
+| bioeq | more | Python package | MITNC-1.1 license | https://github.com/juntotechnologies/bioeq | external |
 | hct-equity | more | Research code | Exploratory | https://github.com/juntotechnologies/hct-equity | external |
 <!-- /gen -->
 

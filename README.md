@@ -46,4 +46,4 @@ Use `[skip actions]` to skip GitHub Actions while keeping the Netlify deploy. Ne
 
 ## License
 
-Project code: [MIT + NO CLAUDE (MITNC-1.0)](LICENSE).
+Project code: [MIT + No Capture (MITNC-1.1)](LICENSE).
