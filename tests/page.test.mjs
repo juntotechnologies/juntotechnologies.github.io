@@ -25,6 +25,20 @@ function lacksId(id) {
   return !html.includes(`id="${id}"`)
 }
 
+function sectionIds() {
+  return [...html.matchAll(/<section class="section[^"]*" id="([^"]+)"/g)].map(fragmentOf)
+}
+
+function navTargets() {
+  const nav = html.split('<nav class="nav"')[1].split("</nav>")[0]
+  return [...nav.matchAll(/href="#([^"]+)"/g)].map(fragmentOf)
+}
+
+test("the header links to each section, in page order", () => {
+  assert.ok(sectionIds().length >= 5)
+  assert.deepEqual(navTargets(), sectionIds())
+})
+
 test("each id appears once", () => {
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(fragmentOf)
   assert.equal(new Set(ids).size, ids.length)

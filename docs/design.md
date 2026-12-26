@@ -6,11 +6,11 @@ The hub is a calm, neutral frame. A project shows its own look only inside its p
 
 | Rule | Detail |
 | --- | --- |
-| One accent | The teal accent marks buttons, links, focus rings and the Live dot. A project color never colors a button. |
+| One accent | The teal accent marks buttons, links, focus rings, the Live dot and the card edge near the pointer. A project color never colors a button. |
 | Tokens | Each color, size, radius, shadow and timing comes from `data/design.json`. A raw color in `site.css` fails a test. |
 | Spacing | Use the `space-*` tokens. One section gap separates each section. |
 | Type | Use the `text-*` and `title-*` tokens. Three title sizes give the hierarchy: hero, section, card. |
-| Layout | The top of `site.css` names the two breakpoints. Below the first, the page has one column. |
+| Layout | The top of `site.css` names the two breakpoints. Below the first, the page has one column, and the header shows only Contact: the five section links need 820 px. |
 | Buttons | Buttons in one row share one width. They stack at full width when the row is too narrow. One primary button for each card. |
 | Links | A first-party link ends with an arrow right. An external link ends with an arrow out and opens a new tab. |
 | Hero | The title has its own row. The text and the buttons sit below it at every width. `npm run check:fit` checks the order at seven widths. |
@@ -60,6 +60,7 @@ Each effect animates `translate`, `transform`, `scale`, `opacity`, `filter`, a c
 | Tab indicator | Tab list | `.tabs__indicator` | translate |
 | Panel crossfade | Project panels | `[data-tabs="live"] .panel` | opacity, translate |
 | Card lift | dcurves entry, tiles | `.card--lift:hover` | transform, opacity |
+| Card edge | dcurves entry, tiles: the accent edge shows only near the pointer | `.card--lift:hover::after` | opacity, mask position |
 | Arrow glide | Links | `.icon--arrow-right` | translate |
 | Press | Buttons, tabs | `:active` | scale |
 | Preview zoom | Preview frames | `.frame:hover .frame__image` | scale |
@@ -79,6 +80,7 @@ A visitor who asks for reduced motion sees a static page.
 
 - The scroll reveal stays off. All content shows.
 - The pointer glow does not follow the pointer. The edge light and the lit dots stay off.
+- The card edge shows in full on hover, as no pointer position is known.
 - Each animation stops. Each transition lasts 0.01 ms.
 - The figure cover and the live rings are hidden, so the lines show at once.
 - The dcurves slider still works. The visitor moves it, so it is not an effect.

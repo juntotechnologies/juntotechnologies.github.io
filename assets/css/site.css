@@ -624,6 +624,18 @@ a:hover {
   transition: opacity var(--motion-base) var(--ease-out);
 }
 
+/* The accent edge of a lifted card. It fades in on hover. */
+.card--lift::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--accent);
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-base) var(--ease-out);
+}
+
 @media (hover: hover) and (pointer: fine) {
   .card--lift:hover {
     transform: translateY(-2px);
@@ -631,6 +643,18 @@ a:hover {
 
   .card--lift:hover::before {
     opacity: 1;
+  }
+
+  /* The edge shows only near the pointer. --gx and --gy do not inherit, so the edge asks its card. */
+  .card--lift::after {
+    --gx: inherit;
+    --gy: inherit;
+    -webkit-mask-image: radial-gradient(var(--glow-size) circle at var(--gx) var(--gy), black, transparent);
+    mask-image: radial-gradient(var(--glow-size) circle at var(--gx) var(--gy), black, transparent);
+  }
+
+  .card--lift:hover::after {
+    opacity: 0.6;
   }
 }
 
@@ -962,11 +986,12 @@ a:hover {
   animation-delay: inherit;
 }
 
-.flow__step:not(:last-child)::after {
+/* The line from the step before. It sits left of the step, so no step overflows to the right. */
+.flow__step:not(:first-child)::after {
   content: "";
   position: absolute;
   top: 50%;
-  left: 100%;
+  right: 100%;
   width: var(--space-3);
   height: 1px;
   background: var(--line);
@@ -1866,7 +1891,8 @@ a:hover {
   translate: 0 0;
 }
 
-@media (max-width: 560px) {
+/* Below the tablet breakpoint the header keeps only Contact. The five section links need 820 px. */
+@media (max-width: 819px) {
   .nav__list li:not(:last-child) {
     display: none;
   }
@@ -1997,6 +2023,12 @@ a:hover {
 
   .button--sheen::before {
     display: none;
+  }
+
+  /* The pointer glow is off, so the card edge shows in full. */
+  .card--lift::after {
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }
 

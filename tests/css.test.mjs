@@ -82,6 +82,55 @@ test("without the feature classes the page shows everything", () => {
   assert.match(css, /\.tabs \{[^}]*display: none;/)
 })
 
+const HOVER = "@media (hover: hover) and (pointer: fine) {"
+const STILL = "@media (prefers-reduced-motion: reduce) {"
+
+/* why: a block ends at the first closing brace in column 0, as each media block in site.css does. */
+function blocksOf(header) {
+  return css.split(header).slice(1).map(blockBody)
+}
+
+function blockBody(rest) {
+  return rest.split("\n}\n")[0]
+}
+
+function ruleIn(block, selector) {
+  const start = block.indexOf(`${selector} {`)
+  return start < 0 ? "" : block.slice(start, block.indexOf("}", start))
+}
+
+function edgeRule(block) {
+  return ruleIn(block, "  .card--lift::after")
+}
+
+function showsEdgeOnHover(block) {
+  return block.includes(".card--lift:hover::after")
+}
+
+test("the card edge shows near the pointer only, and only where a pointer can hover", () => {
+  const rule = blocksOf(HOVER).map(edgeRule).join("")
+  assert.match(rule, /--gx: inherit;/)
+  assert.match(rule, /--gy: inherit;/)
+  assert.match(rule, /mask-image: radial-gradient\(var\(--glow-size\) circle at var\(--gx\) var\(--gy\)/)
+  assert.ok(blocksOf(HOVER).some(showsEdgeOnHover), "a hover block shows the edge")
+  assert.ok(!/\n\.card--lift:hover::after/.test(css), "no edge rule outside a hover block")
+})
+
+test("reduced motion shows the full card edge, as the pointer glow is off", () => {
+  assert.match(edgeRule(blocksOf(STILL)[0]), /mask-image: none;/)
+})
+
+test("the line between two steps sits left of the later step, so no step overflows to the right", () => {
+  assert.ok(!/\.flow__step:not\(:last-child\)::after/.test(css), "no line right of a step")
+  assert.match(ruleIn(css, ".flow__step:not(:first-child)::after"), /right: 100%;/)
+})
+
+test("below the tablet breakpoint the header keeps only Contact, as five section links need 820 px", () => {
+  const narrow = blocksOf("@media (max-width: 819px) {")[0] ?? ""
+  assert.match(ruleIn(narrow, "  .nav__list li:not(:last-child)"), /display: none;/)
+  assert.ok(!/@media \(max-width: 560px\) \{\s*\.nav__list/.test(css), "the old 560 px nav rule is gone")
+})
+
 const DESIGN_DOC = readFileSync(inRoot("docs/design.md"), "utf8")
 
 function motionSection() {
